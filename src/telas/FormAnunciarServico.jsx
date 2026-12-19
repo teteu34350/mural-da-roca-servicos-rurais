@@ -1,6 +1,6 @@
 // Formulário "Anunciar meu serviço" (trabalhador). Tela cheia, azul.
 import { useState } from 'react'
-import { Send } from 'lucide-react'
+import { Send, Users } from 'lucide-react'
 import TelaCheia from '../componentes/TelaCheia'
 import CampoTexto from '../componentes/CampoTexto'
 import SeletorDeHabilidades from '../componentes/SeletorDeHabilidades'
@@ -44,7 +44,7 @@ export default function FormAnunciarServico({ perfil, aoFechar, aoPublicar }) {
   }
 
   return (
-    <TelaCheia titulo="Anunciar meu serviço" aoFechar={aoFechar}>
+    <TelaCheia titulo="Anunciar meu serviço" cor="azul" icone={Users} aoFechar={aoFechar}>
       <div className="space-y-8">
         <CampoTexto
           id={`${P}-nome`}

@@ -1,7 +1,8 @@
 // Aplicativo principal: controla a aba aberta, o formulário aberto e o perfil.
 import { useCallback, useEffect, useState } from 'react'
-import { CircleAlert, CircleCheck, Sprout } from 'lucide-react'
-import BarraInferior from './componentes/BarraInferior'
+import { CircleAlert, CircleCheck } from 'lucide-react'
+import BarraInferior, { ABAS } from './componentes/BarraInferior'
+import Cabecalho from './componentes/Cabecalho'
 import Botao from './componentes/Botao'
 import TelaVagas from './telas/TelaVagas'
 import TelaTrabalhadores from './telas/TelaTrabalhadores'
@@ -89,14 +90,12 @@ export default function App() {
   }
 
   if (!perfil) return null
+  const abaInfo = ABAS.find((a) => a.id === aba)
 
   return (
     <>
-      <div className="mx-auto max-w-xl px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(8rem+env(safe-area-inset-bottom))]">
-        <header className="mb-5 flex items-center gap-2 text-green-900">
-          <Sprout aria-hidden="true" className="size-8" strokeWidth={2.5} />
-          <span className="text-xl font-extrabold">Mural da Roça</span>
-        </header>
+      <Cabecalho titulo={abaInfo.titulo} subtitulo={abaInfo.subtitulo} />
+      <div className="mx-auto max-w-xl px-4 pt-2 pb-[calc(8rem+env(safe-area-inset-bottom))]">
 
         <div role="status" aria-live="polite">
           {aviso && (

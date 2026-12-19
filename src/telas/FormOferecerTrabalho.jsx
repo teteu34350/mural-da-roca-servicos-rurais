@@ -1,6 +1,6 @@
 // Formulário "Oferecer trabalho" (vaga). Tela cheia, laranja.
 import { useState } from 'react'
-import { Send } from 'lucide-react'
+import { Clock, HandCoins, Send, Sun, Wrench } from 'lucide-react'
 import TelaCheia from '../componentes/TelaCheia'
 import CampoTexto from '../componentes/CampoTexto'
 import SeletorDeHabilidades from '../componentes/SeletorDeHabilidades'
@@ -12,6 +12,7 @@ import useFormulario from '../utils/useFormulario'
 import { lerValor, limparValorDigitado, mascararWhatsApp, whatsappValido } from '../utils/formatos'
 
 const P = 'vaga' // prefixo dos ids dos campos
+const ICONE_PAGAMENTO = { hora: Clock, dia: Sun, combinar: HandCoins }
 
 export default function FormOferecerTrabalho({ perfil, aoFechar, aoPublicar }) {
   const [habilidade, setHabilidade] = useState([])
@@ -60,7 +61,7 @@ export default function FormOferecerTrabalho({ perfil, aoFechar, aoPublicar }) {
   }
 
   return (
-    <TelaCheia titulo="Oferecer trabalho" aoFechar={aoFechar}>
+    <TelaCheia titulo="Oferecer trabalho" cor="laranja" icone={Wrench} aoFechar={aoFechar}>
       <div className="space-y-8">
         <SeletorDeHabilidades
           id={`${P}-habilidade`}
@@ -85,7 +86,7 @@ export default function FormOferecerTrabalho({ perfil, aoFechar, aoPublicar }) {
           rotulo="Como vai pagar?"
           multiplo={false}
           colunas={3}
-          opcoes={FORMAS_PAGAMENTO.map((f) => ({ id: f.id, rotulo: f.rotulo }))}
+          opcoes={FORMAS_PAGAMENTO.map((f) => ({ id: f.id, rotulo: f.rotulo, icone: ICONE_PAGAMENTO[f.id] }))}
           selecionadas={pagamento}
           aoMudar={setPagamento}
           erro={form.erroDe('pagamento')}

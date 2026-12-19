@@ -1,6 +1,22 @@
 @import "tailwindcss";
 
 /*
+ * Cores da marca (tons de terra e creme, lembrando a roça).
+ * Usadas só em fundo, molduras e seleção — nunca em botões de ação,
+ * que mantêm o significado fixo: verde, laranja, azul e vermelho.
+ */
+@theme {
+  --color-creme: #f6f0e4;
+  --color-terra-50: #fbf7f1;
+  --color-terra-100: #f1e6d6;
+  --color-terra-200: #e2cfb4;
+  --color-terra-300: #cdb08a;
+  --color-terra-700: #6b4a2e;
+  --color-terra-800: #57391f;
+  --color-terra-900: #3d2714;
+}
+
+/*
  * Base de 18px usando porcentagem (112,5% de 16px):
  * assim, se a pessoa aumentar a letra no celular, TUDO aumenta junto.
  */
@@ -11,7 +27,7 @@ html {
 }
 
 body {
-  @apply bg-stone-50 text-stone-900 antialiased;
+  @apply bg-creme text-stone-900 antialiased;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }

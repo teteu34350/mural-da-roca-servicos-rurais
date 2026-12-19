@@ -29,7 +29,7 @@ export default function MeuAnuncio({ anuncio, aoExcluir, aoRenovar }) {
   }
 
   return (
-    <Card className={vencido ? 'border-amber-600' : ''}>
+    <Card faixa={vencido ? 'ambar' : ehVaga ? 'laranja' : 'azul'}>
       <p className="text-lg font-bold text-stone-700">{ehVaga ? 'Vaga que eu ofereci' : 'Meu serviço'}</p>
       <h3 className="text-2xl font-extrabold leading-tight text-stone-900">
         {ehVaga ? tituloVaga(anuncio) : anuncio.nome}

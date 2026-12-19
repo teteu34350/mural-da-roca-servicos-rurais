@@ -1,6 +1,7 @@
 // Aba "Meu Perfil": dados da pessoa, habilidades e os anúncios dela.
 import { useEffect, useState } from 'react'
 import { CircleCheck, Download, Megaphone, Save } from 'lucide-react'
+import { Avatar } from '../componentes/Card'
 import Botao from '../componentes/Botao'
 import CampoTexto from '../componentes/CampoTexto'
 import SeletorDeHabilidades from '../componentes/SeletorDeHabilidades'
@@ -48,11 +49,14 @@ export default function TelaPerfil({ perfil, aoSalvarPerfil, versao, aoMudarAnun
 
   return (
     <div className="space-y-10">
-      <section aria-labelledby="titulo-perfil">
-        <h1 id="titulo-perfil" className="text-3xl font-extrabold text-stone-900">Meu Perfil</h1>
-        <p className="mt-1 text-lg text-stone-700">
-          Seus dados ficam guardados e já aparecem preenchidos quando você anunciar.
-        </p>
+      <section aria-labelledby="titulo-perfil" className="rounded-3xl border border-terra-200 bg-white p-5 shadow-[0_4px_14px_rgba(61,39,20,0.08)]">
+        <div className="flex items-center gap-4">
+          <Avatar nome={nome} cor="terra" />
+          <div>
+            <h2 id="titulo-perfil" className="text-2xl font-extrabold text-stone-900">Meus dados</h2>
+            <p className="text-lg text-stone-700">Já aparecem preenchidos quando você anunciar.</p>
+          </div>
+        </div>
 
         <div className="mt-6 space-y-7">
           <CampoTexto
@@ -105,7 +109,10 @@ export default function TelaPerfil({ perfil, aoSalvarPerfil, versao, aoMudarAnun
       </section>
 
       <section id="meus-anuncios" aria-labelledby="titulo-meus" className="scroll-mt-4">
-        <h2 id="titulo-meus" className="text-2xl font-extrabold text-stone-900">Meus Anúncios Ativos</h2>
+        <h2 id="titulo-meus" className="flex items-center gap-3 text-2xl font-extrabold text-stone-900">
+          <Megaphone aria-hidden="true" className="size-7 text-terra-700" strokeWidth={2.5} />
+          Meus Anúncios Ativos
+        </h2>
         <div className="mt-4 space-y-5">
           {meus && meus.length === 0 && (
             <EstadoVazio
@@ -127,7 +134,7 @@ export default function TelaPerfil({ perfil, aoSalvarPerfil, versao, aoMudarAnun
 
       {/* Instalar na tela inicial: só aparece quando faz sentido */}
       {!app.instalado && (app.podeInstalar || ehIPhone()) && (
-        <section aria-labelledby="titulo-instalar" className="rounded-3xl border-2 border-stone-300 bg-white p-5">
+        <section aria-labelledby="titulo-instalar" className="rounded-3xl border border-terra-200 bg-white p-5 shadow-[0_4px_14px_rgba(61,39,20,0.08)]">
           <h2 id="titulo-instalar" className="text-2xl font-extrabold text-stone-900">Ter o mural no celular</h2>
           <p className="mt-2 text-lg text-stone-800">
             Coloque um atalho na tela inicial e abra o mural como um aplicativo, até sem internet.

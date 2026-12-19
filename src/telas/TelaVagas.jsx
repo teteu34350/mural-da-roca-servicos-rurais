@@ -25,17 +25,20 @@ export default function TelaVagas({ versao, aoOferecer }) {
   const visiveis = (vagas ?? []).filter((v) => !filtroValido || v.habilidade === filtroValido)
 
   return (
-    <section aria-labelledby="titulo-vagas">
-      <h1 id="titulo-vagas" className="text-3xl font-extrabold text-stone-900">Vagas de trabalho</h1>
-      <p className="mt-1 text-lg text-stone-700">Gente da comunidade precisando de ajuda.</p>
-
-      <div className="mt-5">
+    <section>
+      <div>
         <Botao cor="laranja" icone={Plus} onClick={aoOferecer}>OFERECER TRABALHO</Botao>
       </div>
 
       <FiltroHabilidades disponiveis={disponiveis} valor={filtroValido} aoMudar={setFiltro} />
 
-      <div className="mt-6 space-y-5">
+      {visiveis.length > 0 && (
+        <p className="mt-6 text-lg font-bold text-stone-700">
+          {visiveis.length === 1 ? '1 vaga no mural' : `${visiveis.length} vagas no mural`}
+        </p>
+      )}
+
+      <div className="mt-3 space-y-5">
         {vagas && visiveis.length === 0 && (
           <EstadoVazio
             icone={Wrench}

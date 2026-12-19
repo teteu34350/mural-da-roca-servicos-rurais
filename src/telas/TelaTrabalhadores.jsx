@@ -24,17 +24,20 @@ export default function TelaTrabalhadores({ versao, aoAnunciar }) {
   const visiveis = (lista ?? []).filter((t) => !filtroValido || t.habilidades.includes(filtroValido))
 
   return (
-    <section aria-labelledby="titulo-trabalhadores">
-      <h1 id="titulo-trabalhadores" className="text-3xl font-extrabold text-stone-900">Trabalhadores</h1>
-      <p className="mt-1 text-lg text-stone-700">Gente da comunidade procurando serviço.</p>
-
-      <div className="mt-5">
+    <section>
+      <div>
         <Botao cor="azul" icone={Plus} onClick={aoAnunciar}>ANUNCIAR MEU SERVIÇO</Botao>
       </div>
 
       <FiltroHabilidades disponiveis={disponiveis} valor={filtroValido} aoMudar={setFiltro} />
 
-      <div className="mt-6 space-y-5">
+      {visiveis.length > 0 && (
+        <p className="mt-6 text-lg font-bold text-stone-700">
+          {visiveis.length === 1 ? '1 pessoa no mural' : `${visiveis.length} pessoas no mural`}
+        </p>
+      )}
+
+      <div className="mt-3 space-y-5">
         {lista && visiveis.length === 0 && (
           <EstadoVazio
             icone={Users}
