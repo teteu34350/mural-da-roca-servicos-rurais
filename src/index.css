@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/*
+ * Base de 18px usando porcentagem (112,5% de 16px):
+ * assim, se a pessoa aumentar a letra no celular, TUDO aumenta junto.
+ */
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Foco bem visível para quem usa teclado ou leitor de tela */
+:focus-visible {
+  outline: 4px solid #1d4ed8;
+  outline-offset: 3px;
+  border-radius: 0.75rem;
+}
+
+/* Respeita quem pediu "menos movimento" no celular */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
