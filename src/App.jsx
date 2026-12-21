@@ -80,7 +80,7 @@ export default function App() {
     setVersao((v) => v + 1)
     setAba(abaDestino)
     window.scrollTo(0, 0)
-    setAviso('Pronto! Seu anúncio já está no mural.')
+    setAviso('Pronto! Seu anúncio já está no ar.')
   }
 
   function aoMudarAnuncios(mensagem) {
@@ -95,12 +95,14 @@ export default function App() {
   return (
     <>
       <Cabecalho titulo={abaInfo.titulo} subtitulo={abaInfo.subtitulo} />
-      <div className="mx-auto max-w-xl px-4 pt-2 pb-[calc(8rem+env(safe-area-inset-bottom))]">
+      <div className="relative z-10 mx-auto -mt-6 max-w-xl px-4 pb-[calc(9rem+env(safe-area-inset-bottom))]">
 
         <div role="status" aria-live="polite">
           {aviso && (
-            <p className="mb-5 flex items-start gap-3 rounded-2xl border-2 border-green-700 bg-green-50 p-4 text-xl font-bold text-green-900">
-              <CircleCheck aria-hidden="true" className="mt-0.5 size-7 shrink-0" strokeWidth={2.5} />
+            <p className="surgir sombra-cartao mb-4 flex items-center gap-3 rounded-2xl bg-tinta-900 p-4 text-lg font-bold text-white">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-lima-400 text-tinta-900">
+                <CircleCheck aria-hidden="true" className="size-5" strokeWidth={2.75} />
+              </span>
               <span>{aviso}</span>
             </p>
           )}
@@ -108,15 +110,15 @@ export default function App() {
 
         {/* Lembrete de anúncio vencendo, fora do perfil (onde a pessoa nem sempre vai) */}
         {vencendo > 0 && aba !== 'perfil' && (
-          <div className="mb-5 rounded-2xl border-2 border-amber-600 bg-amber-50 p-4">
-            <p className="flex items-start gap-3 text-lg font-bold text-amber-950">
-              <CircleAlert aria-hidden="true" className="mt-0.5 size-6 shrink-0" strokeWidth={2.5} />
+          <div className="sombra-cartao mb-4 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
+            <p className="flex items-start gap-3 text-base font-bold text-amber-950">
+              <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={2.5} />
               <span>
-                {vencendo === 1 ? 'Um anúncio seu está saindo do mural.' : `${vencendo} anúncios seus estão saindo do mural.`}
+                {vencendo === 1 ? 'Um anúncio seu está saindo do ar.' : `${vencendo} anúncios seus estão saindo do ar.`}
               </span>
             </p>
             <div className="mt-3">
-              <Botao onClick={() => trocarAba('perfil')}>VER MEUS ANÚNCIOS</Botao>
+              <Botao onClick={() => trocarAba('perfil')}>Ver meus anúncios</Botao>
             </div>
           </div>
         )}

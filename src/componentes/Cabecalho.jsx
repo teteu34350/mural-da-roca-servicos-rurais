@@ -1,27 +1,34 @@
-// Cabeçalho verde com o nome do mural, o título da aba e um desenho simples de morros e sol.
-import { Sprout } from 'lucide-react'
+// Cabeçalho escuro da marca, com brilhos de cor, grade sutil e o título da aba.
+import Logo from './Logo'
 
-export default function Cabecalho({ titulo, subtitulo }) {
+export default function Cabecalho({ titulo, subtitulo, selo }) {
   return (
-    <header className="relative overflow-hidden bg-gradient-to-b from-green-800 to-green-900 pt-[env(safe-area-inset-top)] text-white">
-      {/* Sol (só enfeite) */}
-      <div aria-hidden="true" className="absolute -right-6 top-4 size-28 rounded-full bg-amber-300/90 shadow-[0_0_60px_20px_rgba(252,211,77,0.35)]" />
+    <header className="relative isolate overflow-hidden rounded-b-[2.5rem] bg-tinta-900 pt-[env(safe-area-inset-top)] text-white">
+      {/* Brilhos (só enfeite) */}
+      <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-lima-500/30 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-32 -left-20 -z-10 size-72 rounded-full bg-emerald-500/25 blur-3xl" />
+      <div aria-hidden="true" className="grade-fundo absolute inset-0 -z-10" />
 
-      <div className="relative mx-auto max-w-xl px-4 pt-4 pb-16">
-        <p className="flex items-center gap-2 text-lg font-bold text-green-100">
-          <Sprout aria-hidden="true" className="size-7" strokeWidth={2.5} />
-          Mural da Roça
-        </p>
-        <h1 className="mt-3 text-3xl font-extrabold leading-tight drop-shadow-sm">{titulo}</h1>
-        <p className="mt-1 text-lg text-green-50">{subtitulo}</p>
+      <div className="mx-auto max-w-xl px-5 pt-5 pb-14">
+        <div className="flex items-center justify-between gap-3">
+          <Logo />
+          <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-semibold text-white/80 backdrop-blur">
+            <span aria-hidden="true" className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-lima-400 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-lima-400" />
+            </span>
+            Comunidade
+          </span>
+        </div>
+
+        <h1 className="mt-8 text-[2.1rem] font-extrabold leading-[1.1] tracking-tight">{titulo}</h1>
+        <p className="mt-2 text-lg text-white/70">{subtitulo}</p>
+        {selo && (
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-lima-400 px-4 py-1.5 text-base font-bold text-tinta-900">
+            {selo}
+          </p>
+        )}
       </div>
-
-      {/* Morros: o último tem a cor do fundo, para "encaixar" no resto da tela */}
-      <svg aria-hidden="true" viewBox="0 0 400 60" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-12 w-full">
-        <path d="M0 35 Q60 5 130 28 T260 22 T400 30 V60 H0Z" fill="#15803d" />
-        <path d="M0 45 Q90 20 190 40 T400 38 V60 H0Z" fill="#16a34a" opacity="0.55" />
-        <path d="M0 52 Q120 38 230 50 T400 48 V60 H0Z" fill="#f6f0e4" />
-      </svg>
     </header>
   )
 }

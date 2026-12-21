@@ -1,5 +1,5 @@
 /*
- * CAMADA DE DADOS do Mural da Roça
+ * CAMADA DE DADOS do LND Digital
  * ---------------------------------
  * As telas NUNCA mexem no LocalStorage diretamente: elas só chamam as funções daqui.
  * Todas as funções são assíncronas (devolvem Promise) de propósito: quando trocarmos
@@ -12,6 +12,7 @@ import { criarDadosIniciais } from './dadosIniciais'
 import { DIAS_VALIDADE, LIMITE_ANUNCIOS_ATIVOS } from './constantes'
 import { somenteDigitos, UM_DIA } from '../utils/formatos'
 
+// As chaves mantêm o nome antigo para ninguém perder os dados já salvos no celular
 const CHAVES = {
   anuncios: 'mural-da-roca:anuncios',
   perfil: 'mural-da-roca:perfil',
@@ -97,7 +98,7 @@ function conferirSePodePublicar(novo) {
 
   if (daPessoa.length >= LIMITE_ANUNCIOS_ATIVOS) {
     throw new Error(
-      `Você já tem ${LIMITE_ANUNCIOS_ATIVOS} anúncios no mural. Encerre um deles em "Meu Perfil" para publicar outro.`
+      `Você já tem ${LIMITE_ANUNCIOS_ATIVOS} anúncios no ar. Encerre um deles em "Perfil" para publicar outro.`
     )
   }
 
@@ -111,8 +112,8 @@ function conferirSePodePublicar(novo) {
   if (repetido) {
     throw new Error(
       novo.tipo === 'trabalhador'
-        ? 'Você já tem um anúncio do seu serviço no mural. Para mudar, encerre o antigo em "Meu Perfil".'
-        : 'Esse mesmo anúncio já está no mural. Não precisa publicar de novo.'
+        ? 'Você já tem um anúncio do seu serviço no ar. Para mudar, encerre o antigo em "Perfil".'
+        : 'Esse mesmo anúncio já está no ar. Não precisa publicar de novo.'
     )
   }
 }

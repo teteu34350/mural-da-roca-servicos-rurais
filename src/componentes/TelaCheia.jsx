@@ -1,10 +1,12 @@
-// Tela cheia para os formulários, com botão grande de FECHAR no topo.
-// O topo tem a cor da ação: laranja (oferecer trabalho) ou azul (anunciar serviço).
+// Tela cheia para os formulários, com botão de fechar no topo.
+// O ícone do topo tem a cor da ação: laranja (oferecer trabalho) ou azul (anunciar serviço).
 import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
-import Botao from './Botao'
 
-const TOPOS = { laranja: 'bg-orange-700', azul: 'bg-blue-700' }
+const ICONES = {
+  laranja: 'from-amber-400 to-orange-600 shadow-orange-500/40',
+  azul: 'from-indigo-400 to-violet-600 shadow-indigo-500/40',
+}
 
 export default function TelaCheia({ titulo, cor = 'laranja', icone: Icone, aoFechar, children }) {
   const tituloRef = useRef(null)
@@ -23,21 +25,31 @@ export default function TelaCheia({ titulo, cor = 'laranja', icone: Icone, aoFec
   }, [aoFechar])
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="titulo-tela-cheia" className="fixed inset-0 z-50 flex flex-col bg-creme">
-      <header className={`${TOPOS[cor]} pt-[env(safe-area-inset-top)] text-white shadow-md`}>
-        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3">
-          <h1 id="titulo-tela-cheia" ref={tituloRef} tabIndex={-1} className="flex items-center gap-2 text-2xl font-extrabold leading-tight outline-none">
-            {Icone && <Icone aria-hidden="true" className="size-8 shrink-0" strokeWidth={2.5} />}
+    <div role="dialog" aria-modal="true" aria-labelledby="titulo-tela-cheia" className="fixed inset-0 z-50 flex flex-col bg-fundo">
+      <header className="relative isolate overflow-hidden bg-tinta-900 pt-[env(safe-area-inset-top)] text-white">
+        <div aria-hidden="true" className="absolute -right-16 -top-20 -z-10 size-56 rounded-full bg-lima-500/25 blur-3xl" />
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-5 py-4">
+          <h1 id="titulo-tela-cheia" ref={tituloRef} tabIndex={-1} className="flex items-center gap-3 text-xl font-extrabold tracking-tight outline-none">
+            {Icone && (
+              <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br shadow-lg ${ICONES[cor]}`}>
+                <Icone aria-hidden="true" className="size-6" strokeWidth={2.5} />
+              </span>
+            )}
             {titulo}
           </h1>
-          <Botao icone={X} larguraTotal={false} onClick={aoFechar} className="shrink-0">
-            FECHAR
-          </Botao>
+          <button
+            type="button"
+            onClick={aoFechar}
+            className="flex min-h-12 shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-4 text-base font-bold text-white ring-1 ring-white/15 transition hover:bg-white/20"
+          >
+            <X aria-hidden="true" className="size-5" strokeWidth={2.75} />
+            Fechar
+          </button>
         </div>
       </header>
       <div className="flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-xl px-4 pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))]">
-          <div className="rounded-3xl border border-terra-200 bg-white p-5 shadow-[0_4px_14px_rgba(61,39,20,0.08)]">{children}</div>
+        <div className="mx-auto max-w-xl px-4 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+          <div className="sombra-cartao rounded-[1.75rem] bg-white p-5 ring-1 ring-tinta-900/[0.06]">{children}</div>
         </div>
       </div>
     </div>

@@ -1,10 +1,10 @@
-// Aba "Trabalhadores": quem está procurando serviço.
+// Aba "Pessoas": quem está procurando serviço.
 import { useEffect, useMemo, useState } from 'react'
 import { Plus, Users } from 'lucide-react'
-import Botao from '../componentes/Botao'
 import CartaoTrabalhador from '../componentes/CartaoTrabalhador'
 import EstadoVazio from '../componentes/EstadoVazio'
 import FiltroHabilidades from '../componentes/FiltroHabilidades'
+import ChamadaAcao from '../componentes/ChamadaAcao'
 import { listarTrabalhadores } from '../dados/storage'
 import { HABILIDADES } from '../dados/constantes'
 
@@ -25,27 +25,33 @@ export default function TelaTrabalhadores({ versao, aoAnunciar }) {
 
   return (
     <section>
-      <div>
-        <Botao cor="azul" icone={Plus} onClick={aoAnunciar}>ANUNCIAR MEU SERVIÇO</Botao>
-      </div>
+      <ChamadaAcao
+        cor="azul"
+        icone={Plus}
+        titulo="Está procurando serviço?"
+        texto="Mostre o que você sabe fazer e receba chamadas."
+        rotulo="Anunciar meu serviço"
+        aoTocar={aoAnunciar}
+      />
 
       <FiltroHabilidades disponiveis={disponiveis} valor={filtroValido} aoMudar={setFiltro} />
 
       {visiveis.length > 0 && (
-        <p className="mt-6 text-lg font-bold text-stone-700">
-          {visiveis.length === 1 ? '1 pessoa no mural' : `${visiveis.length} pessoas no mural`}
+        <p className="mt-7 flex items-baseline gap-2 text-stone-500">
+          <span className="text-2xl font-extrabold tracking-tight text-tinta-900">{visiveis.length}</span>
+          <span className="text-base font-semibold">{visiveis.length === 1 ? 'pessoa disponível' : 'pessoas disponíveis'}</span>
         </p>
       )}
 
-      <div className="mt-3 space-y-5">
+      <div className="mt-3 space-y-4">
         {lista && visiveis.length === 0 && (
           <EstadoVazio
             icone={Users}
             titulo="Ninguém anunciou ainda"
-            texto="Procura serviço? Toque em ANUNCIAR MEU SERVIÇO lá em cima."
+            texto="Procura serviço? Toque em Anunciar meu serviço lá em cima."
           />
         )}
-        {visiveis.map((t) => <CartaoTrabalhador key={t.id} trabalhador={t} />)}
+        {visiveis.map((t, i) => <CartaoTrabalhador key={t.id} trabalhador={t} ordem={i} />)}
       </div>
     </section>
   )

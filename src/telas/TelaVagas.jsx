@@ -1,10 +1,10 @@
 // Aba "Vagas": serviços oferecidos por quem precisa de mão de obra.
 import { useEffect, useMemo, useState } from 'react'
 import { Plus, Wrench } from 'lucide-react'
-import Botao from '../componentes/Botao'
 import CartaoVaga from '../componentes/CartaoVaga'
 import EstadoVazio from '../componentes/EstadoVazio'
 import FiltroHabilidades from '../componentes/FiltroHabilidades'
+import ChamadaAcao from '../componentes/ChamadaAcao'
 import { listarVagas } from '../dados/storage'
 import { HABILIDADES } from '../dados/constantes'
 
@@ -26,27 +26,33 @@ export default function TelaVagas({ versao, aoOferecer }) {
 
   return (
     <section>
-      <div>
-        <Botao cor="laranja" icone={Plus} onClick={aoOferecer}>OFERECER TRABALHO</Botao>
-      </div>
+      <ChamadaAcao
+        cor="laranja"
+        icone={Plus}
+        titulo="Precisa de ajuda na roça?"
+        texto="Publique uma vaga em menos de 1 minuto."
+        rotulo="Oferecer trabalho"
+        aoTocar={aoOferecer}
+      />
 
       <FiltroHabilidades disponiveis={disponiveis} valor={filtroValido} aoMudar={setFiltro} />
 
       {visiveis.length > 0 && (
-        <p className="mt-6 text-lg font-bold text-stone-700">
-          {visiveis.length === 1 ? '1 vaga no mural' : `${visiveis.length} vagas no mural`}
+        <p className="mt-7 flex items-baseline gap-2 text-stone-500">
+          <span className="text-2xl font-extrabold tracking-tight text-tinta-900">{visiveis.length}</span>
+          <span className="text-base font-semibold">{visiveis.length === 1 ? 'vaga aberta' : 'vagas abertas'}</span>
         </p>
       )}
 
-      <div className="mt-3 space-y-5">
+      <div className="mt-3 space-y-4">
         {vagas && visiveis.length === 0 && (
           <EstadoVazio
             icone={Wrench}
             titulo="Nenhuma vaga por enquanto"
-            texto="Precisa de alguém? Toque em OFERECER TRABALHO lá em cima."
+            texto="Precisa de alguém? Toque em Oferecer trabalho lá em cima."
           />
         )}
-        {visiveis.map((v) => <CartaoVaga key={v.id} vaga={v} />)}
+        {visiveis.map((v, i) => <CartaoVaga key={v.id} vaga={v} ordem={i} />)}
       </div>
     </section>
   )

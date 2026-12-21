@@ -8,7 +8,7 @@ export default function BotaoPublicar({ cor, icone, pronto, enviando, erroGeral,
   return (
     <div className="space-y-3">
       {erroGeral && (
-        <div role="alert" className="rounded-2xl border-2 border-red-700 bg-red-50 p-4">
+        <div role="alert" className="rounded-2xl bg-rose-50 p-4 ring-1 ring-rose-200">
           <MensagemErro>{erroGeral}</MensagemErro>
         </div>
       )}
@@ -17,10 +17,11 @@ export default function BotaoPublicar({ cor, icone, pronto, enviando, erroGeral,
         icone={icone}
         aria-disabled={!pronto || enviando}
         onClick={aoPublicar}
+        className="min-h-16 text-xl"
       >
-        {enviando ? 'PUBLICANDO...' : children}
+        {enviando ? 'Publicando...' : children}
       </Botao>
-      {!pronto && <p className="text-center text-lg text-stone-700">Preencha tudo acima para publicar.</p>}
+      {!pronto && <p className="text-center text-base text-stone-500">Preencha tudo acima para publicar.</p>}
     </div>
   )
 }

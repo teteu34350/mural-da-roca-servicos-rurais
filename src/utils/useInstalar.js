@@ -1,4 +1,4 @@
-// Detecta se dá para "instalar" o mural na tela inicial do celular.
+// Detecta se dá para "instalar" o app na tela inicial do celular.
 import { useEffect, useState } from 'react'
 
 const jaInstalado = () =>

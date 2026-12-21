@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 /*
- * Cores da marca (tons de terra e creme, lembrando a roça).
- * Usadas só em fundo, molduras e seleção — nunca em botões de ação,
- * que mantêm o significado fixo: verde, laranja, azul e vermelho.
+ * Identidade visual do LND Digital
+ * - tinta: verde quase preto (fundos escuros, textos)
+ * - lima: destaque da marca (só sobre fundo escuro ou com texto escuro)
+ * - vagas = âmbar/laranja | trabalhadores = índigo | WhatsApp = verde
  */
 @theme {
-  --color-creme: #f6f0e4;
-  --color-terra-50: #fbf7f1;
-  --color-terra-100: #f1e6d6;
-  --color-terra-200: #e2cfb4;
-  --color-terra-300: #cdb08a;
-  --color-terra-700: #6b4a2e;
-  --color-terra-800: #57391f;
-  --color-terra-900: #3d2714;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-tinta-950: #050f0a;
+  --color-tinta-900: #0a1a12;
+  --color-tinta-800: #10281c;
+  --color-tinta-700: #1a3a2a;
+  --color-lima-300: #d9f99d;
+  --color-lima-400: #c5f25c;
+  --color-lima-500: #a3e635;
+  --color-fundo: #f3f5f1;
 }
 
 /*
@@ -27,19 +30,42 @@ html {
 }
 
 body {
-  @apply bg-creme text-stone-900 antialiased;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  @apply bg-fundo font-sans text-tinta-900 antialiased;
   -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "ss01", "cv11";
 }
 
 /* Foco bem visível para quem usa teclado ou leitor de tela */
 :focus-visible {
-  outline: 4px solid #1d4ed8;
+  outline: 3px solid #4f46e5;
   outline-offset: 3px;
-  border-radius: 0.75rem;
+  border-radius: 0.9rem;
 }
+
+/* Grade sutil usada no cabeçalho */
+.grade-fundo {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 70% 0%, #000 30%, transparent 75%);
+}
+
+/* Sombra suave em camadas para os cartões */
+.sombra-cartao {
+  box-shadow:
+    0 1px 2px rgba(10, 26, 18, 0.04),
+    0 8px 24px -6px rgba(10, 26, 18, 0.08);
+}
+
+/* Entrada suave dos cartões */
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.surgir { animation: surgir 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 /* Respeita quem pediu "menos movimento" no celular */
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

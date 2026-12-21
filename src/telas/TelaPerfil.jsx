@@ -48,13 +48,13 @@ export default function TelaPerfil({ perfil, aoSalvarPerfil, versao, aoMudarAnun
   }
 
   return (
-    <div className="space-y-10">
-      <section aria-labelledby="titulo-perfil" className="rounded-3xl border border-terra-200 bg-white p-5 shadow-[0_4px_14px_rgba(61,39,20,0.08)]">
+    <div className="space-y-8">
+      <section aria-labelledby="titulo-perfil" className="sombra-cartao rounded-[1.75rem] bg-white p-5 ring-1 ring-tinta-900/[0.06]">
         <div className="flex items-center gap-4">
-          <Avatar nome={nome} cor="terra" />
+          <Avatar nome={nome} cor="lima" />
           <div>
-            <h2 id="titulo-perfil" className="text-2xl font-extrabold text-stone-900">Meus dados</h2>
-            <p className="text-lg text-stone-700">Já aparecem preenchidos quando você anunciar.</p>
+            <h2 id="titulo-perfil" className="text-xl font-extrabold tracking-tight text-tinta-900">Meus dados</h2>
+            <p className="text-base text-stone-500">Já aparecem preenchidos quando você anunciar.</p>
           </div>
         </div>
 
@@ -95,11 +95,11 @@ export default function TelaPerfil({ perfil, aoSalvarPerfil, versao, aoMudarAnun
           />
 
           <div className="space-y-3">
-            <Botao cor="verde" icone={Save} onClick={salvar}>SALVAR MEUS DADOS</Botao>
+            <Botao cor="escuro" icone={Save} onClick={salvar}>Salvar meus dados</Botao>
             <div role="status" aria-live="polite">
               {situacao === 'salvo' && (
-                <p className="flex items-center justify-center gap-2 rounded-2xl border-2 border-green-700 bg-green-50 p-3 text-2xl font-extrabold text-green-900">
-                  <CircleCheck aria-hidden="true" className="size-8" strokeWidth={2.5} /> Salvo!
+                <p className="flex items-center justify-center gap-2 rounded-2xl bg-lima-300 p-3 text-lg font-extrabold text-tinta-900">
+                  <CircleCheck aria-hidden="true" className="size-6" strokeWidth={2.5} /> Salvo!
                 </p>
               )}
               {situacao && situacao !== 'salvo' && <MensagemErro>{situacao}</MensagemErro>}
@@ -109,11 +109,13 @@ export default function TelaPerfil({ perfil, aoSalvarPerfil, versao, aoMudarAnun
       </section>
 
       <section id="meus-anuncios" aria-labelledby="titulo-meus" className="scroll-mt-4">
-        <h2 id="titulo-meus" className="flex items-center gap-3 text-2xl font-extrabold text-stone-900">
-          <Megaphone aria-hidden="true" className="size-7 text-terra-700" strokeWidth={2.5} />
-          Meus Anúncios Ativos
+        <h2 id="titulo-meus" className="flex items-center gap-3 text-xl font-extrabold tracking-tight text-tinta-900">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-tinta-900">
+            <Megaphone aria-hidden="true" className="size-5 text-lima-400" strokeWidth={2.5} />
+          </span>
+          Meus anúncios
         </h2>
-        <div className="mt-4 space-y-5">
+        <div className="mt-4 space-y-4">
           {meus && meus.length === 0 && (
             <EstadoVazio
               icone={Megaphone}
@@ -134,16 +136,16 @@ export default function TelaPerfil({ perfil, aoSalvarPerfil, versao, aoMudarAnun
 
       {/* Instalar na tela inicial: só aparece quando faz sentido */}
       {!app.instalado && (app.podeInstalar || ehIPhone()) && (
-        <section aria-labelledby="titulo-instalar" className="rounded-3xl border border-terra-200 bg-white p-5 shadow-[0_4px_14px_rgba(61,39,20,0.08)]">
-          <h2 id="titulo-instalar" className="text-2xl font-extrabold text-stone-900">Ter o mural no celular</h2>
-          <p className="mt-2 text-lg text-stone-800">
-            Coloque um atalho na tela inicial e abra o mural como um aplicativo, até sem internet.
+        <section aria-labelledby="titulo-instalar" className="sombra-cartao rounded-[1.75rem] bg-white p-5 ring-1 ring-tinta-900/[0.06]">
+          <h2 id="titulo-instalar" className="text-xl font-extrabold tracking-tight text-tinta-900">Instale o LND Digital</h2>
+          <p className="mt-1 text-base text-stone-600">
+            Coloque na tela inicial e abra como um aplicativo, até sem internet.
           </p>
           <div className="mt-4">
             {app.podeInstalar ? (
-              <Botao icone={Download} onClick={app.instalar}>COLOCAR NA TELA INICIAL</Botao>
+              <Botao cor="lima" icone={Download} onClick={app.instalar}>Colocar na tela inicial</Botao>
             ) : (
-              <p className="text-lg font-bold text-stone-900">
+              <p className="text-base font-semibold text-tinta-900">
                 No iPhone: toque no botão Compartilhar do Safari e depois em “Adicionar à Tela de Início”.
               </p>
             )}

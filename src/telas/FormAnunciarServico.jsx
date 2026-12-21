@@ -94,7 +94,7 @@ export default function FormAnunciarServico({ perfil, aoFechar, aoPublicar }) {
         <AvisoWhatsAppPublico />
 
         <BotaoPublicar cor="azul" icone={Send} pronto={form.pronto} enviando={enviando} erroGeral={erroGeral} aoPublicar={publicar}>
-          PUBLICAR MEU SERVIÇO
+          Publicar meu serviço
         </BotaoPublicar>
       </div>
     </TelaCheia>

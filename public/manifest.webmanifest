@@ -1,14 +1,14 @@
 {
-  "name": "Mural da Roça",
-  "short_name": "Mural da Roça",
-  "description": "Mural de serviços da roça: quem precisa de ajuda e quem procura trabalho.",
+  "name": "LND Digital",
+  "short_name": "LND Digital",
+  "description": "LND Digital: conecta quem precisa de ajuda na roça com quem procura trabalho.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fafaf9",
-  "theme_color": "#14532d",
+  "background_color": "#f3f5f1",
+  "theme_color": "#0a1a12",
   "icons": [
     { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }

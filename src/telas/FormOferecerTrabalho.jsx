@@ -145,7 +145,7 @@ export default function FormOferecerTrabalho({ perfil, aoFechar, aoPublicar }) {
         <AvisoWhatsAppPublico />
 
         <BotaoPublicar cor="laranja" icone={Send} pronto={form.pronto} enviando={enviando} erroGeral={erroGeral} aoPublicar={publicar}>
-          PUBLICAR VAGA
+          Publicar vaga
         </BotaoPublicar>
       </div>
     </TelaCheia>

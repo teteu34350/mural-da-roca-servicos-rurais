@@ -1,10 +1,11 @@
-# 🌱 Mural da Roça — serviços rurais da comunidade
+# LND Digital — serviços rurais da comunidade
 
-Mural simples, feito para o celular, que conecta **quem precisa de mão de obra** na roça com **quem procura serviço**.
+Aplicativo web feito para o celular, que conecta **quem precisa de mão de obra** na roça com **quem procura serviço**.
 Toda conversa acontece pelo WhatsApp: o app só mostra os anúncios.
 
 Feito para pessoas com pouca familiaridade com tecnologia: letras grandes, botões grandes, cores com significado fixo
-(🟩 WhatsApp/salvar · 🟧 oferecer trabalho · 🟦 anunciar serviço · 🟥 excluir) e nenhum menu escondido.
+(🟩 WhatsApp · 🟧 oferecer trabalho · 🟦 anunciar serviço · 🟥 excluir) e nenhum menu escondido.
+Visual moderno: fonte Plus Jakarta Sans, tema escuro com destaque verde-limão, cartões leves e barra de navegação flutuante.
 
 ## Como rodar
 

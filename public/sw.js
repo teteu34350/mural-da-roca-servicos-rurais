@@ -1,10 +1,10 @@
 /*
- * Service Worker do Mural da Roça
+ * Service Worker do LND Digital
  * Guarda os arquivos do aplicativo no celular para ele abrir mesmo sem internet.
  * - Página principal: tenta a internet primeiro (pega versão nova) e, sem sinal, usa a cópia guardada.
  * - Demais arquivos (JS, CSS, ícones): usa a cópia guardada e busca na internet só se faltar.
  */
-const CACHE = 'mural-da-roca-v2'
+const CACHE = 'lnd-digital-v3'
 const ARQUIVOS_BASICOS = ['./', './index.html', './manifest.webmanifest', './icone.svg']
 
 self.addEventListener('install', (evento) => {

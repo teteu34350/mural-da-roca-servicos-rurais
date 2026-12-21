@@ -1,15 +1,24 @@
-// Moldura branca dos cartões do mural.
-// "faixa" coloca uma tira colorida no topo: laranja = vaga, azul = trabalhador.
+// Moldura branca dos cartões.
+// "faixa" dá o tom do cartão: laranja = vaga, azul = trabalhador, ambar = vencido.
 import { Clock, MapPin, User } from 'lucide-react'
 import IconeHabilidade from './IconeHabilidade'
 
-const FAIXAS = { laranja: 'bg-orange-600', azul: 'bg-blue-600', ambar: 'bg-amber-500' }
+const BRILHOS = {
+  laranja: 'from-orange-400/15',
+  azul: 'from-indigo-400/15',
+  ambar: 'from-amber-400/25',
+}
 
-export default function Card({ children, faixa, className = '' }) {
+export default function Card({ children, faixa, className = '', style }) {
   return (
-    <article className={`overflow-hidden rounded-3xl border border-terra-200 bg-white shadow-[0_4px_14px_rgba(61,39,20,0.08)] ${className}`}>
-      {faixa && <div aria-hidden="true" className={`h-2 ${FAIXAS[faixa]}`} />}
-      <div className="p-5">{children}</div>
+    <article
+      style={style}
+      className={`surgir sombra-cartao relative overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-tinta-900/[0.06] ${className}`}
+    >
+      {faixa && (
+        <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b ${BRILHOS[faixa]} to-transparent`} />
+      )}
+      <div className="relative p-5">{children}</div>
     </article>
   )
 }
@@ -20,9 +29,11 @@ const ICONES_INFO = { local: MapPin, pessoa: User, data: Clock }
 export function LinhaInfo({ icone, children }) {
   const Icone = ICONES_INFO[icone] ?? icone
   return (
-    <p className="flex items-start gap-3 text-lg text-stone-800">
-      <Icone aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-terra-700" strokeWidth={2.25} />
-      <span>{children}</span>
+    <p className="flex items-start gap-3 text-base text-stone-700">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-stone-100">
+        <Icone aria-hidden="true" className="size-[1.1rem] text-stone-600" strokeWidth={2.25} />
+      </span>
+      <span className="pt-1">{children}</span>
     </p>
   )
 }
@@ -30,8 +41,8 @@ export function LinhaInfo({ icone, children }) {
 /** Etiqueta de habilidade com ícone (ex: "Capina") */
 export function Etiqueta({ id, children }) {
   return (
-    <li className="flex items-center gap-2 rounded-full border border-terra-200 bg-terra-100 px-4 py-2 text-lg font-bold text-terra-900">
-      <IconeHabilidade id={id} className="size-5" />
+    <li className="flex items-center gap-1.5 rounded-full bg-indigo-50 px-3.5 py-1.5 text-base font-semibold text-indigo-900 ring-1 ring-indigo-100">
+      <IconeHabilidade id={id} className="size-4" />
       {children}
     </li>
   )
@@ -46,9 +57,12 @@ export function Avatar({ nome = '', cor = 'azul', tamanho = 'size-16 text-2xl' }
     .slice(0, 2)
     .map((p) => p[0].toUpperCase())
     .join('')
-  const cores = cor === 'azul' ? 'bg-blue-100 text-blue-900' : 'bg-terra-100 text-terra-900'
+  const cores =
+    cor === 'azul'
+      ? 'bg-gradient-to-br from-indigo-400 to-violet-600 text-white shadow-lg shadow-indigo-500/30'
+      : 'bg-gradient-to-br from-lima-300 to-lima-500 text-tinta-900 shadow-lg shadow-lima-500/30'
   return (
-    <div aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-full font-black ${cores} ${tamanho}`}>
+    <div aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-2xl font-extrabold ${cores} ${tamanho}`}>
       {iniciais || <User className="size-8" />}
     </div>
   )

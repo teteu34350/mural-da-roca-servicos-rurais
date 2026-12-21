@@ -34,4 +34,4 @@ export const LIMITE_ANUNCIOS_ATIVOS = 3
 
 // Mensagem que já vai escrita no WhatsApp
 export const MENSAGEM_WHATSAPP =
-  'Olá! Vi seu anúncio na plataforma da comunidade e gostaria de conversar sobre o serviço.'
+  'Olá! Vi seu anúncio no LND Digital e gostaria de conversar sobre o serviço.'
